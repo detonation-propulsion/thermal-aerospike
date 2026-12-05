@@ -1,0 +1,116 @@
+===============================================================================
+ RESONANCE THERMAL KEY  |  GRCop-42 vs CuCrZr  |  after ME 321 run_part2_key.py
+===============================================================================
+
+===============================================================================
+ K1.  FE VERIFICATION: outer body with no channel = exact cylindrical shell
+===============================================================================
+   hot face  FE 628.2888 K   exact 628.2891 K
+   cold face FE 472.1858 K   exact 472.1858 K   energy imbalance 5.6e-14
+
+===============================================================================
+ K2.  FE MESH CONVERGENCE: outer body, GRCop-42, 16.7 MW/m^2, inlet water
+===============================================================================
+   mult 0.5  nodes    110  T_max  483.3270 K  T_cold  438.6892 K
+   mult 1.0  nodes    385  T_max  483.9683 K  T_cold  439.5210 K
+   mult 2.0  nodes   1433  T_max  484.2010 K  T_cold  439.8184 K
+   mult 3.0  nodes   3145  T_max  484.2596 K  T_cold  439.8939 K
+
+===============================================================================
+ K3.  DESIGN TABLE (basis 9.8 avg / 16.7 peak MW/m^2, GN, Ra 10 um)
+===============================================================================
+   Part 1: M3 at q_avg for heat load and water rise; peak envelope = 1D
+   network with q_peak at every station. 2D FE sector at the hottest plane.
+-------------------------------------------------------------------------------
+   body       alloy       Q kW   dTc   T_wh FE T_max limit   T_wc boil mgn dP bar h_c bare  plane
+   Outer body GRCop-42   133.5 12.54  469.0    484.0   800  421.1     81.3   5.79    83033  inlet
+   Outer body CuCrZr     133.5 12.54  474.6    489.5   700  423.0     79.4   5.79    83033  inlet
+   Centerbody GRCop-42   117.8 13.00  481.3    490.7   800  432.0     70.4   4.94    77296  inlet
+   Centerbody CuCrZr     117.8 13.00  486.9    496.5   700  434.0     68.4   4.94    77296  inlet
+-------------------------------------------------------------------------------
+   The hottest plane is the INLET: h_c rises faster along z than T_c
+   (the key's Result 4), so the inlet sets the wall limit.
+   Outer body: dP 84 psi of 143 psi available (V2 slide 68)
+   Centerbody: dP 72 psi of 124 psi available (V2 slide 68)
+
+===============================================================================
+ K4.  ALLOWABLE PEAK HEAT FLUX (MW/m^2) and what limits it
+===============================================================================
+   Outer body GRCop-42  sustained  27.3 (boiling)
+   Outer body CuCrZr    sustained  26.9 (boiling)
+   Centerbody GRCop-42  sustained  25.1 (boiling)
+   Centerbody CuCrZr    sustained  24.8 (boiling)
+
+===============================================================================
+ K5.  BARTZ BOUNDING CASE: q = h_g (T_gas - T_wh), h_g 13,224, T_gas 3,319 K
+===============================================================================
+   Outer body GRCop-42  q  35.4 MW/m^2  T_wh  663.0 K  floor mgn  -58.2 K  q_floor/CHF 0.41  water out 338.4 K
+   Outer body CuCrZr    q  35.3 MW/m^2  T_wh  671.0 K  floor mgn  -60.9 K  q_floor/CHF 0.41  water out 338.2 K
+   Centerbody GRCop-42  q  35.2 MW/m^2  T_wh  685.2 K  floor mgn  -78.4 K  q_floor/CHF 0.44  water out 339.7 K
+   Centerbody CuCrZr    q  35.1 MW/m^2  T_wh  693.0 K  floor mgn  -81.1 K  q_floor/CHF 0.44  water out 339.6 K
+   Negative margin = local subcooled boiling at the channel floor; CHF ratio < 1 = no burnout.
+
+===============================================================================
+ K6.  SENSITIVITY (outer body)
+===============================================================================
+   GRCop-42  Ra  0: 4.67 bar  Ra  5: 5.31 bar  Ra 10: 5.79 bar  Ra 15: 6.19 bar  Ra 25: 6.86 bar   (T_wh unchanged: no roughness credit)
+   CuCrZr    Ra  0: 4.67 bar  Ra  5: 5.31 bar  Ra 10: 5.79 bar  Ra 15: 6.19 bar  Ra 25: 6.86 bar   (T_wh unchanged: no roughness credit)
+   Dittus-Boelter instead of Gnielinski: Outer body GRCop-42  T_wh 477.1 K, boil margin 73.3 K
+   Dittus-Boelter instead of Gnielinski: Outer body CuCrZr    T_wh 482.6 K, boil margin 71.4 K
+   Dittus-Boelter instead of Gnielinski: Centerbody GRCop-42  T_wh 489.3 K, boil margin 62.4 K
+   Dittus-Boelter instead of Gnielinski: Centerbody CuCrZr    T_wh 494.9 K, boil margin 60.4 K
+
+===============================================================================
+ K7.  NEAR-FACE BAND (2D strip, worse of inlet and exit water)
+===============================================================================
+   Outer body GRCop-42  q 16.7  channels start 3.00 mm: tip  728.0 K (limits 800/900)  gasket seat  649.7 K
+   Outer body GRCop-42  q 23.6  channels start 3.00 mm: tip  912.4 K (limits 800/900)  gasket seat  799.6 K
+   Outer body GRCop-42  q 23.6  channels start 1.00 mm: tip  681.7 K (limits 800/900)  gasket seat  563.9 K
+   Outer body GRCop-42  q 23.6  channels start 1.25 mm: tip  699.9 K (limits 800/900)  gasket seat  583.6 K
+   Outer body GRCop-42  q 23.6  channels start 1.50 mm: tip  729.4 K (limits 800/900)  gasket seat  614.7 K
+   Outer body CuCrZr    q 16.7  channels start 3.00 mm: tip  739.6 K (limits 700/773)  gasket seat  657.7 K
+   Outer body CuCrZr    q 23.6  channels start 3.00 mm: tip  924.0 K (limits 700/773)  gasket seat  808.3 K
+   Outer body CuCrZr    q 23.6  channels start 1.00 mm: tip  689.8 K (limits 700/773)  gasket seat  565.7 K
+   Outer body CuCrZr    q 23.6  channels start 1.25 mm: tip  708.4 K (limits 700/773)  gasket seat  586.1 K
+   Outer body CuCrZr    q 23.6  channels start 1.50 mm: tip  738.6 K (limits 700/773)  gasket seat  618.3 K
+   Centerbody GRCop-42  q 16.7  channels start 3.00 mm: tip  726.6 K (limits 800/900)  gasket seat  648.1 K
+   Centerbody GRCop-42  q 23.6  channels start 3.00 mm: tip  910.5 K (limits 800/900)  gasket seat  797.3 K
+   Centerbody GRCop-42  q 23.6  channels start 1.00 mm: tip  679.8 K (limits 800/900)  gasket seat  559.3 K
+   Centerbody GRCop-42  q 23.6  channels start 1.25 mm: tip  697.9 K (limits 800/900)  gasket seat  579.4 K
+   Centerbody GRCop-42  q 23.6  channels start 1.50 mm: tip  727.3 K (limits 800/900)  gasket seat  611.0 K
+   Centerbody CuCrZr    q 16.7  channels start 3.00 mm: tip  738.4 K (limits 700/773)  gasket seat  656.2 K
+   Centerbody CuCrZr    q 23.6  channels start 3.00 mm: tip  922.3 K (limits 700/773)  gasket seat  806.2 K
+   Centerbody CuCrZr    q 23.6  channels start 1.00 mm: tip  688.2 K (limits 700/773)  gasket seat  561.2 K
+   Centerbody CuCrZr    q 23.6  channels start 1.25 mm: tip  706.6 K (limits 700/773)  gasket seat  582.0 K
+   Centerbody CuCrZr    q 23.6  channels start 1.50 mm: tip  736.7 K (limits 700/773)  gasket seat  614.7 K
+   grid 0.2 / 0.1 / 0.05 mm: tip 939.7 / 912.4 / 914.0 K
+
+===============================================================================
+ K8.  FEA / ABAQUS BOUNDARY CONDITIONS (bare h_c; the mesh resolves the rib)
+===============================================================================
+   Outer body GRCop-42  inlet  T_c  293.15 K  h_c    83033 W/m^2K
+   Outer body GRCop-42  exit   T_c  305.69 K  h_c    96366 W/m^2K
+   Outer body CuCrZr    inlet  T_c  293.15 K  h_c    83033 W/m^2K
+   Outer body CuCrZr    exit   T_c  305.69 K  h_c    96366 W/m^2K
+   Gas side for FEA: q'' 16.7 MW/m^2 peak (9.8 avg), or h_g 13,224 W/m^2K at T_gas 3,319 K (Bartz).
+   The centerbody has its hot face at the OUTER radius; the key's ABAQUS script assumes the
+   hot face at r_in, so the centerbody needs the sketch mirrored.
+   wrote abaqus_cases_resonance.csv, params_outer_body.json
+
+===============================================================================
+ FIGURE
+===============================================================================
+   wrote figures/wall_vs_flux.png
+
+===============================================================================
+ PART 1 HANDOUT ANCHOR (this code vs Josh's key)
+===============================================================================
+   h_c bare         11148.6698  key   11148.7000  (-0.000 %)
+   eta_f                0.8543  key       0.8543  (+0.005 %)
+   h_c,eff          19371.3136  key   19371.3000  (+0.000 %)
+   q' W/m           50245.5397  key   50246.2000  (-0.001 %)
+   T_w,c anchor       654.7424  key     654.7500  (-0.001 %)
+   T_w,h anchor       692.5259  key     692.5100  (+0.002 %)
+   M3 Tc,out          307.9628  key     307.9600  (+0.001 %)
+   M3 T_max           690.2317  key     690.2200  (+0.002 %)
+   M3 Q kW             61.9305  key      61.9310  (-0.001 %)
